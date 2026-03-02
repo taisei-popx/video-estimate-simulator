@@ -42,8 +42,9 @@ export function EstimateForm({ estimateId }: EstimateFormProps) {
 
   if (!estimate || !calculation) {
     return (
-      <div className="flex items-center justify-center h-64 text-muted-foreground">
-        見積もりが見つかりません
+      <div className="flex flex-col items-center justify-center h-64 text-primary/50 gap-3">
+        <span className="text-4xl">&#9825;</span>
+        <span className="font-bold">見積もりが見つかりません</span>
       </div>
     );
   }

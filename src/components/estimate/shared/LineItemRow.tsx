@@ -27,101 +27,101 @@ export function LineItemRow({ item, onUpdate, onRemove }: LineItemRowProps) {
   const showDays = item.calculationType === "unit_quantity_days";
 
   return (
-    <div className="grid grid-cols-[1fr_120px_100px_60px_60px_60px_110px_40px] gap-2 items-center py-2 px-3 border-b border-border/50 hover:bg-muted/30 transition-colors">
-      {/* 項目名 */}
+    <div className="grid grid-cols-[1fr_120px_100px_60px_60px_60px_110px_40px] gap-2 items-center py-2 px-3 border-b border-primary/8 hover:bg-primary/5 transition-colors">
+      {/* Item name */}
       <Input
         value={item.name}
         onChange={(e) => onUpdate({ name: e.target.value })}
         placeholder="項目名"
-        className="h-8 text-sm"
+        className="h-8 text-sm rounded-lg border-primary/15 focus-visible:ring-primary/25 bg-white"
       />
 
-      {/* 計算方式 */}
+      {/* Calculation type */}
       <Select
         value={item.calculationType}
         onValueChange={(v) => onUpdate({ calculationType: v as CalculationType })}
       >
-        <SelectTrigger className="h-8 text-xs">
+        <SelectTrigger className="h-8 text-xs rounded-lg border-primary/15 focus:ring-primary/25 bg-white">
           <SelectValue />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent className="rounded-xl border-primary/15">
           {Object.entries(CALCULATION_TYPE_LABELS).map(([value, label]) => (
-            <SelectItem key={value} value={value} className="text-xs">
+            <SelectItem key={value} value={value} className="text-xs rounded-lg">
               {label}
             </SelectItem>
           ))}
         </SelectContent>
       </Select>
 
-      {/* 単価 */}
+      {/* Unit price */}
       <Input
         type="number"
         value={item.unitPrice || ""}
         onChange={(e) => onUpdate({ unitPrice: Number(e.target.value) || 0 })}
         placeholder="0"
-        className="h-8 text-sm text-right"
+        className="h-8 text-sm text-right rounded-lg border-primary/15 focus-visible:ring-primary/25 bg-white"
       />
 
-      {/* 数量 */}
+      {/* Quantity */}
       {showQuantity ? (
         <Input
           type="number"
           value={item.quantity || ""}
           onChange={(e) => onUpdate({ quantity: Number(e.target.value) || 0 })}
           placeholder="1"
-          className="h-8 text-sm text-right"
+          className="h-8 text-sm text-right rounded-lg border-primary/15 focus-visible:ring-primary/25 bg-white"
           min={0}
         />
       ) : (
-        <div className="h-8 flex items-center justify-center text-xs text-muted-foreground">
+        <div className="h-8 flex items-center justify-center text-xs text-primary/40 font-bold">
           -
         </div>
       )}
 
-      {/* 単位 */}
+      {/* Unit */}
       <Select
         value={item.unit}
         onValueChange={(v) => onUpdate({ unit: v })}
       >
-        <SelectTrigger className="h-8 text-xs">
+        <SelectTrigger className="h-8 text-xs rounded-lg border-primary/15 focus:ring-primary/25 bg-white">
           <SelectValue />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent className="rounded-xl border-primary/15">
           {UNIT_OPTIONS.map((u) => (
-            <SelectItem key={u} value={u} className="text-xs">
+            <SelectItem key={u} value={u} className="text-xs rounded-lg">
               {u}
             </SelectItem>
           ))}
         </SelectContent>
       </Select>
 
-      {/* 日数 */}
+      {/* Days */}
       {showDays ? (
         <Input
           type="number"
           value={item.days || ""}
           onChange={(e) => onUpdate({ days: Number(e.target.value) || 0 })}
           placeholder="1"
-          className="h-8 text-sm text-right"
+          className="h-8 text-sm text-right rounded-lg border-primary/15 focus-visible:ring-primary/25 bg-white"
           min={0}
         />
       ) : (
-        <div className="h-8 flex items-center justify-center text-xs text-muted-foreground">
+        <div className="h-8 flex items-center justify-center text-xs text-primary/40 font-bold">
           -
         </div>
       )}
 
-      {/* 金額 */}
-      <div className="h-8 flex items-center justify-end text-sm font-medium tabular-nums">
+      {/* Amount */}
+      <div className="h-8 flex items-center justify-end text-sm font-extrabold tabular-nums text-primary">
         {formatCurrency(amount)}
       </div>
 
-      {/* 削除 */}
+      {/* Delete */}
       <Button
         variant="ghost"
         size="sm"
         onClick={onRemove}
-        className="h-8 w-8 p-0 text-muted-foreground hover:text-destructive"
+        className="h-8 w-8 p-0 rounded-full text-primary/40 hover:text-destructive hover:bg-destructive/10"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <line x1="18" y1="6" x2="6" y2="18" />
